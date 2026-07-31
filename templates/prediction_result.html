@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm border-0 rounded-4">
+  <div class="card-body p-4">
+    <h3 class="mb-3">Prediction Result</h3>
+    <div class="alert alert-{{ 'success' if approved else 'danger' }}">
+      <h4>{% if approved %}Loan Approved{% else %}Loan Rejected{% endif %}</h4>
+      <p><strong>Confidence:</strong> {{ result.confidence }}%</p>
+      <p><strong>Probability:</strong> {{ result.probability }}%</p>
+      <p><strong>Risk:</strong> {{ result.risk_level }}</p>
+      <p><strong>Reason:</strong> {{ result.reason }}</p>
+    </div>
+    <a href="{{ url_for('main.predict') }}" class="btn btn-outline-primary">Make Another Prediction</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm border-0 rounded-4">
+  <div class="card-body p-4">
+    <h3 class="mb-4">Predict Loan Status</h3>
+    <form method="post">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Gender</label>
+          <select class="form-select" name="gender">
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Married</label>
+          <select class="form-select" name="married">
+            <option value="No">No</option>
+            <option value="Yes">Yes</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Dependents</label>
+          <select class="form-select" name="dependents">
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3+">3+</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Education</label>
+          <select class="form-select" name="education">
+            <option value="Graduate">Graduate</option>
+            <option value="Not Graduate">Not Graduate</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Self Employed</label>
+          <select class="form-select" name="self_employed">
+            <option value="No">No</option>
+            <option value="Yes">Yes</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Applicant Income</label>
+          <input type="number" class="form-control" name="applicant_income" required />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Co Applicant Income</label>
+          <input type="number" class="form-control" name="coapplicant_income" required />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Loan Amount</label>
+          <input type="number" class="form-control" name="loan_amount" required />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Loan Amount Term</label>
+          <input type="number" class="form-control" name="loan_amount_term" required />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Credit History</label>
+          <input type="number" class="form-control" name="credit_history" required />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Property Area</label>
+          <select class="form-select" name="property_area">
+            <option value="Urban">Urban</option>
+            <option value="Rural">Rural</option>
+            <option value="Semiurban">Semiurban</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary mt-4">Run Prediction</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-md-3">
+    <div class="card shadow-sm border-0 rounded-4 bg-primary text-white">
+      <div class="card-body">
+        <h6>Total Customers</h6>
+        <h3>{{ total_customers }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm border-0 rounded-4 bg-success text-white">
+      <div class="card-body">
+        <h6>Predictions</h6>
+        <h3>{{ total_predictions }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm border-0 rounded-4 bg-info text-white">
+      <div class="card-body">
+        <h6>Approved</h6>
+        <h3>{{ approved }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card shadow-sm border-0 rounded-4 bg-warning text-white">
+      <div class="card-body">
+        <h6>Rejected</h6>
+        <h3>{{ rejected }}</h3>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row mt-4 g-4">
+  <div class="col-lg-6">
+    <div class="card shadow-sm border-0 rounded-4">
+      <div class="card-body">
+        <h5>Model Accuracy</h5>
+        <h2 class="text-primary">{{ accuracy }}%</h2>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card shadow-sm border-0 rounded-4">
+      <div class="card-body">
+        <h5>Loan Status Distribution</h5>
+        <img src="{{ url_for('main.serve_plot', filename='loan_status_pie.png') }}" class="img-fluid" alt="Pie chart" />
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
